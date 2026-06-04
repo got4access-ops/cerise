@@ -1,0 +1,20 @@
+{
+  "name": "cerise",
+  "version": "1.0.0",
+  "description": "Study portal front-end with an integrated web proxy backend.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-as-module3": "^2.2.5",
+    "@mercuryworkshop/bare-mux": "^2.1.9",
+    "@titaniumnetwork-dev/ultraviolet": "^3.2.10",
+    "@tomphttp/bare-server-node": "^2.0.4",
+    "express": "^4.19.2"
+  }
+}

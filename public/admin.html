@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Cerise</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-top">
+    <div class="admin-brand"><span class="shield">🛡️</span> Cerise <span class="tag">control</span></div>
+    <div class="admin-top-right">
+      <span id="who" class="muted"></span>
+      <button class="btn btn-ghost" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <main class="admin-grid">
+    <!-- Kill switch -->
+    <section class="panel span2">
+      <div class="panel-head"><h3>Site power</h3><span id="power-state" class="badge">—</span></div>
+      <p class="muted">Instantly take the whole site offline for everyone (you can still log in here to turn it back on).</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-on">Bring online</button>
+        <button class="btn btn-danger" id="btn-off">Shut down site</button>
+      </div>
+    </section>
+
+    <!-- Branding -->
+    <section class="panel span2">
+      <div class="panel-head"><h3>Branding</h3></div>
+      <p class="muted">Change what shows on the portal home screen. Leave blank to use defaults.</p>
+      <form id="brand-form" class="stack">
+        <div class="inline">
+          <input id="b-name" placeholder="Site name (e.g. Cerise)" maxlength="40" autocomplete="off" />
+          <input id="b-tag" placeholder="Tagline (e.g. winter portal)" maxlength="80" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Live visitors -->
+    <section class="panel">
+      <div class="panel-head"><h3>Live IPs</h3><span class="badge" id="active-count">0</span></div>
+      <p class="muted">Active in the last 10 minutes. Kick = ban that IP.</p>
+      <div class="list" id="active-list"></div>
+    </section>
+
+    <!-- Bans -->
+    <section class="panel">
+      <div class="panel-head"><h3>Banned IPs</h3><span class="badge" id="ban-count">0</span></div>
+      <form id="ban-form" class="inline">
+        <input id="ban-ip" placeholder="123.45.67.89" autocomplete="off" />
+        <button class="btn btn-danger" type="submit">Ban</button>
+      </form>
+      <div class="list" id="ban-list"></div>
+    </section>
+
+    <!-- Users -->
+    <section class="panel">
+      <div class="panel-head"><h3>Users</h3><span class="badge" id="user-count">0</span></div>
+      <form id="user-form" class="stack">
+        <div class="inline">
+          <input id="nu-name" placeholder="username" autocomplete="off" />
+          <input id="nu-pass" placeholder="password" autocomplete="off" />
+        </div>
+        <div class="inline">
+          <select id="nu-role">
+            <option value="user">Normal user</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Add user</button>
+        </div>
+      </form>
+      <div class="list" id="user-list"></div>
+    </section>
+
+    <!-- Search / visit logs -->
+    <section class="panel span2">
+      <div class="panel-head">
+        <h3>Activity log</h3>
+        <div class="inline">
+          <input id="log-filter" placeholder="filter by IP or text…" autocomplete="off" />
+          <button class="btn btn-ghost" id="clear-logs">Clear</button>
+        </div>
+      </div>
+      <p class="muted">Every link/search opened through the portal, newest first. Auto-refreshes.</p>
+      <div class="logwrap"><table class="logs"><tbody id="log-rows"></tbody></table></div>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

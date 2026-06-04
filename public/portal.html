@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/brand.js"></script>
+  <script src="/cloak.js"></script>
+  <script src="/catalog.js"></script>
+  <script src="/uv/uv.bundle.js"></script>
+  <script src="/uv/uv.config.js"></script>
+  <script src="/baremux/index.js"></script>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <div class="aurora">
+    <span class="blob b-red"></span>
+    <span class="blob b-purple"></span>
+    <span class="blob b-blue"></span>
+  </div>
+
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <div class="app">
+    <div class="main">
+      <!-- Home -->
+      <section class="home" id="home">
+        <div class="clock" id="clock">--:--</div>
+        <div class="datefield" id="datefield"></div>
+
+        <h1 class="wordmark" id="wordmark">Cerise</h1>
+        <p class="subtitle" id="subtitle">winter portal</p>
+
+        <form class="search" id="form">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="url" type="text" placeholder="Search the web or enter a link" autocomplete="off" spellcheck="false" />
+          <kbd>↵</kbd>
+        </form>
+
+        <div class="tiles" id="tiles"></div>
+
+        <div class="status"><span class="dot"></span>Ready</div>
+      </section>
+
+      <!-- Category grid (Games / Apps / Watch / Music) -->
+      <section class="catalog" id="catalog">
+        <div class="catalog-head">
+          <h2 id="cat-title">Games</h2>
+          <p class="muted" id="cat-sub"></p>
+        </div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </section>
+
+      <!-- Proxy viewer -->
+      <section class="viewer" id="viewer">
+        <div class="topbar">
+          <button class="nav-btn" id="back" title="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="nav-btn" id="reload" title="Reload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <form id="form2"><input id="url2" type="text" autocomplete="off" spellcheck="false" /></form>
+        </div>
+        <iframe id="view" title="view"></iframe>
+      </section>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="overlay" id="settings">
+    <div class="modal">
+      <h2>Settings</h2>
+      <p class="sub">Disguise this tab and control how the portal behaves.</p>
+      <div class="field">
+        <label for="cloak-select">Tab disguise (title &amp; icon)</label>
+        <select id="cloak-select"></select>
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" id="aboutblank">Open in about:blank (best hiding)</button>
+      </div>
+      <p class="note">
+        <b>Tab disguise</b> makes this tab look like another site in your tab bar.
+        <b>about:blank</b> moves the portal into a blank tab so the address bar shows nothing.
+      </p>
+      <div class="btn-row" style="margin-top:16px">
+        <button class="btn btn-ghost" id="close-settings" style="flex:1">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin login -->
+  <div class="overlay" id="admin-login">
+    <div class="modal login-modal">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h2>Admin access</h2>
+      <p class="sub">Authorized operators only.</p>
+      <form id="admin-form" class="login-fields">
+        <div class="login-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <input id="admin-user" placeholder="Username" autocomplete="off" />
+        </div>
+        <div class="login-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="admin-pass" type="password" placeholder="Password" autocomplete="off" />
+        </div>
+        <div class="login-error" id="admin-error"></div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+      <button class="link-btn" id="admin-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Movable dock -->
+  <nav class="dock edge-bottom" id="dock">
+    <span class="dock-grip" id="dock-grip" title="Drag to move the bar to any edge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+    </span>
+    <button class="dock-btn active" data-cat="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-cat="games">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 12h3M8.5 10.5v3M15 11h.01M18 13h.01"/></svg>
+      <span>Games</span>
+    </button>
+    <button class="dock-btn" data-cat="apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Apps</span>
+    </button>
+    <button class="dock-btn" data-cat="watch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+      <span>Watch</span>
+    </button>
+    <button class="dock-btn" data-cat="music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <span>Music</span>
+    </button>
+    <span class="dock-div"></span>
+    <button class="dock-btn icon-only" id="open-admin" title="Admin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+    </button>
+    <button class="dock-btn icon-only" id="open-settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 2h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.5L4.1 11a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1L10.5 22h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5a7 7 0 0 0 .1-1z"/></svg>
+    </button>
+    <button class="dock-btn icon-only danger" id="panic" title="Panic — leave fast (press ` )">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64A9 9 0 1 1 5.64 6.64M12 2v10"/></svg>
+    </button>
+  </nav>
+
+  <script src="/portal.js"></script>
+</body>
+</html>

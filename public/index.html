@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub — Practice & Resources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/edu.css" />
+  <script src="/brand.js"></script>
+  <script src="/cloak.js"></script>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="edu-nav">
+    <div class="edu-logo" id="logo">S</div>
+    <span class="logo-text" id="bname">StudyHub</span>
+    <div class="nav-links">
+      <span id="learn">Subjects</span><span>Practice</span><span>About</span>
+    </div>
+    <button class="nav-cta" id="start">Start studying</button>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <span class="pill">✨ Built for focused study sessions</span>
+    <h1>Learn smarter with<br /><span class="accent">guided practice</span>.</h1>
+    <p>A calm, distraction-free hub for reviewing course material, running practice problems, and tracking what you've mastered — all in one place.</p>
+    <div class="cta">
+      <button class="btn btn-primary" id="start2">Start studying</button>
+      <button class="btn btn-ghost" id="learn2">Explore subjects</button>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><b>12k+</b><span>Practice questions</span></div>
+    <div class="stat"><b>6</b><span>Core subjects</span></div>
+    <div class="stat"><b>100%</b><span>Free to use</span></div>
+  </div>
+
+  <!-- Subjects -->
+  <section class="section tinted">
+    <h2>Explore subjects</h2>
+    <p class="lead">Pick an area and jump straight into practice sets tuned to your level.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">📐</div><h3>Mathematics</h3><p>Algebra, geometry, and calculus drill sets with instant, step-by-step feedback.</p></div>
+      <div class="card"><div class="ic">📖</div><h3>Reading &amp; Writing</h3><p>Comprehension passages, grammar exercises, and essay structure guides.</p></div>
+      <div class="card"><div class="ic">🔬</div><h3>Science</h3><p>Interactive concept reviews for biology, chemistry, and physics with diagrams.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>History</h3><p>Timelines, key-figure flashcards, and source-analysis practice.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>Study Tools</h3><p>Flashcards, focus timers, and note templates that keep you on track.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Progress</h3><p>See streaks, mastered topics, and what to review next at a glance.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">© <span id="year"></span> <span id="fname">StudyHub</span> — A study resources project.</footer>
+
+  <!-- Continue popup -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="modal-ic">📚</div>
+      <h2>Ready to continue?</h2>
+      <p class="sub">Your study session is set up. Continue to the next stage to begin.</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="stay">Not now</button>
+        <button class="btn btn-primary" id="go">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    applySavedCloak();
+    const cfg = window.BRAND || { introSeconds: 3 };
+    document.getElementById("year").textContent = "2026";
+
+    const overlay = document.getElementById("overlay");
+    const popup = () => overlay.classList.add("show");
+    setTimeout(popup, (cfg.introSeconds || 3) * 1000);
+
+    const toPortal = () => (location.href = "/portal.html");
+    document.getElementById("go").addEventListener("click", toPortal);
+    document.getElementById("start").addEventListener("click", popup);
+    document.getElementById("start2").addEventListener("click", popup);
+    const toSubjects = () => document.querySelector(".section").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("learn").addEventListener("click", toSubjects);
+    document.getElementById("learn2").addEventListener("click", toSubjects);
+    document.getElementById("stay").addEventListener("click", () => overlay.classList.remove("show"));
+  </script>
+</body>
+</html>
